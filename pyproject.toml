@@ -1,0 +1,52 @@
+[project]
+name = "github-repo-searcher"
+version = "0.1.0"
+description = "An LLM-powered agent system that searches GitHub repositories based on natural language queries"
+readme = "README.md"
+authors = [
+    { name = "rb", email = "16529985492@qq.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    # LLM
+    "litellm>=1.50.0",
+    # GitHub API
+    "PyGithub>=2.3.0",
+    # Async HTTP
+    "httpx>=0.28.0",
+    # Configuration
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.0",
+    # Web
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "streamlit>=1.41.0",
+    # Vector store
+    "chromadb>=0.5.0",
+    # Utilities
+    "rich>=13.0.0",
+    "typer>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+]
+
+[project.scripts]
+github-repo-searcher = "github_repo_searcher.main:app"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "unit: Unit tests (fast, no external APIs)",
+    "integration: Integration tests (slow, uses real APIs)",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
